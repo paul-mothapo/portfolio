@@ -5,7 +5,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import ArrowBack from '@/components/ui/ArrowBack'
-import { cn } from '@/lib/utils'
 import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 
@@ -127,20 +126,10 @@ export function Header() {
                   </>
                 )}
                 <Link
-                  href="/chat"
-                  className={cn(
-                    "group flex items-center justify-between text-zinc-100 transition hover:text-white hover:underline hover:underline-offset-4",
-                    pathname === '/chat' && "text-blue-300",
-                  )}
-                >
-                  <span>Chat</span>
-                  <ArrowRight className="h-5 w-5 opacity-60 transition group-hover:translate-x-1 group-hover:opacity-100" />
-                </Link>
-                <Link
-                  href="/blog"
+                  href="/case-studies"
                   className="group flex items-center justify-between text-zinc-100 transition hover:text-white hover:underline hover:underline-offset-4"
                 >
-                  <span>Blog</span>
+                  <span>Case Studies</span>
                   <ArrowRight className="h-5 w-5 opacity-60 transition group-hover:translate-x-1 group-hover:opacity-100" />
                 </Link>
                 <Link

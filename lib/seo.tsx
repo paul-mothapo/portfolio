@@ -204,7 +204,7 @@ export function buildArticleSchema({
 }: ArticleInput) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
+    '@type': 'Article',
     headline: title,
     description,
     image: absoluteUrl(image),
@@ -235,7 +235,7 @@ export function createArticleMetadata({
     path,
     image,
     type: 'article',
-    keywords: ['blog', 'article', 'software engineering'],
+    keywords: ['case study', 'software engineering'],
   })
 }
 

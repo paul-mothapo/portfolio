@@ -89,10 +89,10 @@ function extractArrayLiteral(source, exportConstName) {
   return null;
 }
 
-function loadBlogPostsFromAppData() {
+function loadCaseStudiesFromAppData() {
   if (!fs.existsSync(DATA_TS_PATH)) return [];
   const source = fs.readFileSync(DATA_TS_PATH, 'utf8');
-  const arrayLiteral = extractArrayLiteral(source, 'BLOG_POSTS');
+  const arrayLiteral = extractArrayLiteral(source, 'CASE_STUDIES');
   if (!arrayLiteral) return [];
 
   const script = new vm.Script(`(${arrayLiteral})`);
@@ -112,20 +112,20 @@ function loadBlogPostsFromAppData() {
 
 async function generateContext() {
   const context = {
-    blogs: [],
+    caseStudies: [],
     projects: [],
   };
 
-  const blogPosts = loadBlogPostsFromAppData();
-  for (const post of blogPosts) {
+  const caseStudies = loadCaseStudiesFromAppData();
+  for (const post of caseStudies) {
     const slug = post.link.split('/').filter(Boolean).at(-1);
     if (!slug) continue;
 
-    const mdxPath = path.join(APP_DIR, 'blog/p', slug, 'page.mdx');
+    const mdxPath = path.join(APP_DIR, 'case-studies/p', slug, 'page.mdx');
     if (!fs.existsSync(mdxPath)) continue;
 
     const content = fs.readFileSync(mdxPath, 'utf8');
-    context.blogs.push({
+    context.caseStudies.push({
       title: post.title || slug,
       slug,
       uid: post.uid,

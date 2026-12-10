@@ -3,17 +3,17 @@ import fs from 'fs'
 import path from 'path'
 import { WEBSITE_URL } from '@/lib/constants'
 
-function getBlogPosts() {
-  const blogDir = path.join(process.cwd(), 'app/blog/p')
-  const entries = fs.readdirSync(blogDir, { withFileTypes: true })
+function getCaseStudies() {
+  const caseStudiesDir = path.join(process.cwd(), 'app/case-studies/p')
+  const entries = fs.readdirSync(caseStudiesDir, { withFileTypes: true })
   
   return entries
     .filter(entry => entry.isDirectory())
     .map(entry => {
-      const pagePath = path.join(blogDir, entry.name, 'page.mdx')
+      const pagePath = path.join(caseStudiesDir, entry.name, 'page.mdx')
 
       return {
-      url: `${WEBSITE_URL}/blog/p/${entry.name}`,
+      url: `${WEBSITE_URL}/case-studies/p/${entry.name}`,
       lastModified: fs.statSync(pagePath).mtime,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
@@ -40,7 +40,7 @@ function getMoreRoutes() {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const blogPosts = getBlogPosts()
+  const caseStudies = getCaseStudies()
   const moreRoutes = getMoreRoutes()
   const appDir = path.join(process.cwd(), 'app')
   
@@ -58,12 +58,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: `${WEBSITE_URL}/blog`,
-      lastModified: fs.statSync(path.join(appDir, 'blog', 'page.tsx')).mtime,
+      url: `${WEBSITE_URL}/case-studies`,
+      lastModified: fs.statSync(path.join(appDir, 'case-studies', 'page.tsx')).mtime,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },
-    ...blogPosts,
+    ...caseStudies,
     ...moreRoutes,
   ]
 

@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import RecentQuestions from '@/components/RecentQuestions'
 import { ProjectCard } from '@/components/ProjectCard'
 import { AnimatedPage, AnimatedSection, SocialPillLink } from '@/components/PageShell'
-import { BLOG_POSTS_SORTED, CURRENT_WORK, EMAIL, SOCIAL_LINKS } from './data'
+import { CASE_STUDIES_SORTED, CURRENT_WORK, EMAIL, SOCIAL_LINKS } from './data'
 import { JsonLd, buildWebPageSchema, createMetadata } from '@/lib/seo'
 
 const HOME_DESCRIPTION =
@@ -84,7 +83,7 @@ export default function Personal() {
               <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
                 Replaced a slow Webpack setup with Vite to cut build times and reduce memory use during builds.
               </p>
-              <Link href="/blog/p/migrating-from-webpack-to-vite" className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-zinc-900 underline underline-offset-4 dark:text-zinc-100">
+              <Link href="/case-studies/p/migrating-from-webpack-to-vite" className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-zinc-900 underline underline-offset-4 dark:text-zinc-100">
                 Read the build optimisation write-up
               </Link>
             </article>
@@ -93,7 +92,7 @@ export default function Personal() {
               <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
                 Traced slow screens to how the app fetched data, changed the queries and stress-tested the result.
               </p>
-              <Link href="/blog/p/optimizing-application-performance-from-db-to-orm" className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-zinc-900 underline underline-offset-4 dark:text-zinc-100">
+              <Link href="/case-studies/p/optimizing-application-performance-from-db-to-orm" className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-zinc-900 underline underline-offset-4 dark:text-zinc-100">
                 Read the database performance write-up
               </Link>
             </article>
@@ -169,32 +168,32 @@ export default function Personal() {
                 Podcast
               </a>
               <Link
-                href="/blog"
+                href="/case-studies"
                 className="inline-flex items-center justify-center rounded-full bg-zinc-900 px-5 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
-                aria-label="Read my blog posts"
+                aria-label="Read my case studies"
               >
-                Blog
+                Case Studies
               </Link>
             </div>
           </div>
         </AnimatedSection>
 
-        <AnimatedSection aria-labelledby="featured-blog-heading">
+        <AnimatedSection aria-labelledby="featured-case-study-heading">
           <h2
-            id="featured-blog-heading"
+            id="featured-case-study-heading"
             className="mb-5 text-lg font-medium text-zinc-800 dark:text-zinc-200"
           >
-            Featured Blog Post
+            Featured Case Study
           </h2>
           <Link
-            href={BLOG_POSTS_SORTED[0].link}
+            href={CASE_STUDIES_SORTED[0].link}
             className="group block"
-            aria-label={`Read blog post: ${BLOG_POSTS_SORTED[0].title}`}
+            aria-label={`Read case study: ${CASE_STUDIES_SORTED[0].title}`}
           >
             <article className="relative h-56 w-full overflow-hidden rounded-lg">
               <Image
-                src={BLOG_POSTS_SORTED[0].image}
-                alt={`Cover image for ${BLOG_POSTS_SORTED[0].title}`}
+                src={CASE_STUDIES_SORTED[0].image}
+                alt={`Cover image for ${CASE_STUDIES_SORTED[0].title}`}
                 fill
                 priority
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -206,13 +205,13 @@ export default function Personal() {
               />
               <div className="relative z-10 flex h-full flex-col justify-end p-6">
                 <span className="mb-2 text-xs font-medium uppercase tracking-wider text-zinc-300">
-                  Latest Post
+                  Latest Case Study
                 </span>
                 <h3 className="text-xl font-medium text-white">
-                  {BLOG_POSTS_SORTED[0].title}
+                  {CASE_STUDIES_SORTED[0].title}
                 </h3>
                 <p className="mt-2 line-clamp-2 text-sm text-zinc-300">
-                  {BLOG_POSTS_SORTED[0].description}
+                  {CASE_STUDIES_SORTED[0].description}
                 </p>
               </div>
             </article>
@@ -258,10 +257,6 @@ export default function Personal() {
               ariaLabel="Zoryth: A double-entry ledger engine built for programmatic consumption."
             />
           </div>
-        </AnimatedSection>
-
-        <AnimatedSection aria-label="Recent Chat Questions">
-          <RecentQuestions />
         </AnimatedSection>
 
         <AnimatedSection aria-labelledby="connect-heading">
