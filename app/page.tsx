@@ -201,7 +201,7 @@ export default function Personal() {
                 sizes="(min-width: 768px) 768px, 100vw"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/30"
+                className="absolute inset-0 bg-linear-to-t from-black/90 via-black/60 to-black/30"
                 aria-hidden="true"
               />
               <div className="relative z-10 flex h-full flex-col justify-end p-6">
