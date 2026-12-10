@@ -8,15 +8,15 @@ import { BLOG_POSTS_SORTED, CURRENT_WORK, EMAIL, SOCIAL_LINKS } from './data'
 import { JsonLd, buildWebPageSchema, createMetadata } from '@/lib/seo'
 
 const HOME_DESCRIPTION =
-  'Paul Mothapo helps businesses automate repetitive work and improve the speed and usability of their websites.'
+  'Paul Mothapo helps businesses automate repetitive work and make the software they rely on faster and more reliable.'
 
 export const metadata: Metadata = createMetadata({
-  title: 'Business Automation & Website Optimisation',
+  title: 'Business Automation & System Optimisation',
   description: HOME_DESCRIPTION,
-  keywords: ['business automation', 'website optimisation', 'web performance', 'South Africa'],
+  keywords: ['business automation', 'system optimisation', 'application performance', 'cloud reliability', 'South Africa'],
 })
 
-const CONSULTING_EMAIL = `mailto:${EMAIL}?subject=${encodeURIComponent('Consulting enquiry')}&body=${encodeURIComponent('Hi Paul,\n\nThe workflow or website I want to improve:\n\n')}`
+const CONSULTING_EMAIL = `mailto:${EMAIL}?subject=${encodeURIComponent('Consulting enquiry')}&body=${encodeURIComponent('Hi Paul,\n\nThe workflow or system I want to improve:\n\n')}`
 
 const SERVICES = [
   {
@@ -24,8 +24,8 @@ const SERVICES = [
     description: 'Spend less time moving information between inboxes, spreadsheets and tools. I build workflows that collect quote details, route enquiries and take care of routine follow-ups.',
   },
   {
-    title: 'Website optimisation',
-    description: 'Make the site you already have faster and easier to use. I find what slows pages down, fix mobile friction and simplify the steps visitors take to enquire.',
+    title: 'System optimisation',
+    description: 'Fix the bottlenecks in the software you already run: slow websites or apps, sluggish APIs and database queries, or deployments that keep breaking. I measure the problem, make the fix and show you what changed.',
   },
 ]
 
@@ -45,10 +45,10 @@ export default function Personal() {
             Independent software consulting · Johannesburg
           </p>
           <h1 id="intro-heading" className="max-w-[21ch] text-4xl leading-[1.05] font-semibold tracking-tight text-zinc-950 sm:text-6xl dark:text-white">
-            Less manual work. Faster websites.
+            Less manual work. Faster systems.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
-            I help businesses automate repetitive work and improve the websites they already have. We start with one bottleneck and measure what changes.
+            I help businesses automate repetitive work and make the software they rely on faster and more reliable. We start with one bottleneck and measure what changes.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a href={CONSULTING_EMAIL} className="inline-flex min-h-11 items-center rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
@@ -71,7 +71,7 @@ export default function Personal() {
             ))}
           </ul>
           <p className="mt-5 max-w-xl text-zinc-600 dark:text-zinc-400">
-            Start with one workflow or one site issue. We agree on the scope, a fixed fee and what to measure before any work begins.
+            Start with one workflow or one performance or reliability problem. We agree on the scope, a fixed fee and what to measure before any work begins.
           </p>
         </AnimatedSection>
 
@@ -272,7 +272,7 @@ export default function Personal() {
             Connect
           </h2>
           <p className="mb-5 text-zinc-600 dark:text-zinc-300">
-            Tell me which workflow or website you want to improve. You can reach me at{' '}
+            Tell me which workflow or system you want to improve. You can reach me at{' '}
             <a
               className="underline dark:text-zinc-300"
               href={`mailto:${EMAIL}`}
