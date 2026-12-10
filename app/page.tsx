@@ -8,21 +8,26 @@ import { BLOG_POSTS_SORTED, CURRENT_WORK, EMAIL, SOCIAL_LINKS } from './data'
 import { JsonLd, buildWebPageSchema, createMetadata } from '@/lib/seo'
 
 const HOME_DESCRIPTION =
-  'Paul Mothapo builds workflow automation and custom software that cut repetitive admin for small teams in South Africa.'
+  'Paul Mothapo helps businesses automate repetitive work and improve the speed and usability of their websites.'
 
 export const metadata: Metadata = createMetadata({
-  title: 'Workflow Automation & Software Consulting',
+  title: 'Business Automation & Website Optimisation',
   description: HOME_DESCRIPTION,
-  keywords: ['workflow automation', 'software consulting', 'recruitment automation', 'South Africa'],
+  keywords: ['business automation', 'website optimisation', 'web performance', 'South Africa'],
 })
 
-const CONSULTING_EMAIL = `mailto:${EMAIL}?subject=${encodeURIComponent('Workflow automation enquiry')}&body=${encodeURIComponent('Hi Paul,\n\nHere is the task my team keeps doing by hand:\n\n')}`
+const CONSULTING_EMAIL = `mailto:${EMAIL}?subject=${encodeURIComponent('Consulting enquiry')}&body=${encodeURIComponent('Hi Paul,\n\nThe workflow or website I want to improve:\n\n')}`
 
-const EXAMPLES = [
-  ['Sort incoming work', 'Route CVs, enquiries or requests to the right person and flag missing details before anyone has to chase them.'],
-  ['Collect the details once', 'Turn forms, files and scattered emails into one brief your team can quote or act on.'],
-  ['Speed up first drafts', 'Turn interviews or rough notes into editable drafts, with your team making the final call.'],
-] as const
+const SERVICES = [
+  {
+    title: 'Business automation',
+    description: 'Spend less time moving information between inboxes, spreadsheets and tools. I build workflows that collect quote details, route enquiries and take care of routine follow-ups.',
+  },
+  {
+    title: 'Website optimisation',
+    description: 'Make the site you already have faster and easier to use. I find what slows pages down, fix mobile friction and simplify the steps visitors take to enquire.',
+  },
+]
 
 export default function Personal() {
   return (
@@ -39,15 +44,15 @@ export default function Personal() {
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-400">
             Independent software consulting · Johannesburg
           </p>
-          <h1 id="intro-heading" className="max-w-[16ch] text-4xl leading-[1.05] font-semibold tracking-tight text-zinc-950 sm:text-6xl dark:text-white">
-            I build tools that cut out repetitive admin.
+          <h1 id="intro-heading" className="max-w-[21ch] text-4xl leading-[1.05] font-semibold tracking-tight text-zinc-950 sm:text-6xl dark:text-white">
+            Less manual work. Faster websites.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
-            If your team keeps sorting inboxes, chasing missing details or copying information between tools, I can help. We’ll start with one workflow and measure the time it saves.
+            I help businesses automate repetitive work and improve the websites they already have. We start with one bottleneck and measure what changes.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a href={CONSULTING_EMAIL} className="inline-flex min-h-11 items-center rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
-              Tell me what’s slowing your team down
+              Tell me what you want to improve
             </a>
             <a href="#proof" className="inline-flex min-h-11 items-center text-sm font-medium text-zinc-700 underline underline-offset-4 dark:text-zinc-200">
               See how I work
@@ -57,8 +62,8 @@ export default function Personal() {
 
         <AnimatedSection aria-labelledby="services-heading">
           <h2 id="services-heading" className="mb-5 text-2xl font-semibold text-zinc-900 dark:text-zinc-100">What I can help with</h2>
-          <ul className="grid gap-3 sm:grid-cols-3">
-            {EXAMPLES.map(([title, description]) => (
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {SERVICES.map(({ title, description }) => (
               <li key={title} className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
                 <h3 className="font-medium text-zinc-900 dark:text-zinc-100">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{description}</p>
@@ -66,19 +71,33 @@ export default function Personal() {
             ))}
           </ul>
           <p className="mt-5 max-w-xl text-zinc-600 dark:text-zinc-400">
-            If there’s a fit, we agree on one task, a fixed fee and how we’ll measure the result before I build anything.
+            Start with one workflow or one site issue. We agree on the scope, a fixed fee and what to measure before any work begins.
           </p>
         </AnimatedSection>
 
         <AnimatedSection id="proof" aria-labelledby="proof-heading" className="scroll-mt-8 rounded-xl bg-zinc-100 p-6 sm:p-8 dark:bg-zinc-900">
           <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">Selected engineering work</p>
-          <h2 id="proof-heading" className="text-2xl font-semibold text-zinc-950 dark:text-zinc-100">Making a slow recruitment system faster</h2>
-          <p className="mt-3 max-w-xl leading-relaxed text-zinc-600 dark:text-zinc-300">
-            I traced slow screens to how the application fetched data, changed the queries, and stress-tested the result. Here’s what I changed and why.
-          </p>
-          <Link href="/blog/p/optimizing-application-performance-from-db-to-orm" className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-zinc-900 underline underline-offset-4 dark:text-zinc-100">
-            Read the engineering write-up
-          </Link>
+          <h2 id="proof-heading" className="text-2xl font-semibold text-zinc-950 dark:text-zinc-100">Performance work I’ve done</h2>
+          <div className="mt-5 grid gap-6 sm:grid-cols-2">
+            <article>
+              <h3 className="font-medium text-zinc-950 dark:text-zinc-100">Cutting web app build times</h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                Replaced a slow Webpack setup with Vite to cut build times and reduce memory use during builds.
+              </p>
+              <Link href="/blog/p/migrating-from-webpack-to-vite" className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-zinc-900 underline underline-offset-4 dark:text-zinc-100">
+                Read the build optimisation write-up
+              </Link>
+            </article>
+            <article>
+              <h3 className="font-medium text-zinc-950 dark:text-zinc-100">Speeding up a recruitment app</h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                Traced slow screens to how the app fetched data, changed the queries and stress-tested the result.
+              </p>
+              <Link href="/blog/p/optimizing-application-performance-from-db-to-orm" className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-zinc-900 underline underline-offset-4 dark:text-zinc-100">
+                Read the database performance write-up
+              </Link>
+            </article>
+          </div>
         </AnimatedSection>
 
         <AnimatedSection aria-labelledby="work-heading">
@@ -253,7 +272,7 @@ export default function Personal() {
             Connect
           </h2>
           <p className="mb-5 text-zinc-600 dark:text-zinc-300">
-            Tell me which task keeps eating your team’s time. You can reach me at{' '}
+            Tell me which workflow or website you want to improve. You can reach me at{' '}
             <a
               className="underline dark:text-zinc-300"
               href={`mailto:${EMAIL}`}
