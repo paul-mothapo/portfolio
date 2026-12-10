@@ -8,12 +8,21 @@ import { BLOG_POSTS_SORTED, CURRENT_WORK, EMAIL, SOCIAL_LINKS } from './data'
 import { JsonLd, buildWebPageSchema, createMetadata } from '@/lib/seo'
 
 const HOME_DESCRIPTION =
-  'Portfolio of Paul Mothapo, an engineer building software systems, AI tools, research experiments, and product ideas.'
+  'Paul Mothapo builds workflow automation and custom software that cut repetitive admin for small teams in South Africa.'
 
 export const metadata: Metadata = createMetadata({
+  title: 'Workflow Automation & Software Consulting',
   description: HOME_DESCRIPTION,
-  keywords: ['home', 'software portfolio', 'AI tools', 'engineering blog'],
+  keywords: ['workflow automation', 'software consulting', 'recruitment automation', 'South Africa'],
 })
+
+const CONSULTING_EMAIL = `mailto:${EMAIL}?subject=${encodeURIComponent('Workflow automation enquiry')}&body=${encodeURIComponent('Hi Paul,\n\nHere is the task my team keeps doing by hand:\n\n')}`
+
+const EXAMPLES = [
+  ['Sort incoming work', 'Route CVs, enquiries or requests to the right person and flag missing details before anyone has to chase them.'],
+  ['Collect the details once', 'Turn forms, files and scattered emails into one brief your team can quote or act on.'],
+  ['Speed up first drafts', 'Turn interviews or rough notes into editable drafts, with your team making the final call.'],
+] as const
 
 export default function Personal() {
   return (
@@ -26,26 +35,50 @@ export default function Personal() {
         })}
       />
       <AnimatedPage>
-        <AnimatedSection aria-labelledby="intro-heading">
-          <div className="flex-1 text-zinc-800 dark:text-zinc-200">
-            <ul className="mt-6 list-disc space-y-2 pl-5 text-zinc-600 dark:text-zinc-400">
-              <li>
-                I enjoy <strong>technical foundations that companies run on, </strong> architecture, infrastructure, and the decisions that shape both.
-              </li>
-              <li>
-                Most of my work lives somewhere between <strong>distributed systems, design, AI, and product thinking.</strong>
-              </li>
-              <li>
-                I am drawn to hard problems where the engineering and the idea are equally difficult
-              </li>
-              <li>
-                One of my quieter interests is understanding <strong>how technology shapes human behavior.</strong>
-              </li>
-              <li>
-                Outside of coding, I spend time gaming, reading, and following whatever science/tech rabbit hole catches my attention.
-              </li>
-            </ul>
+        <section aria-labelledby="intro-heading" className="border-t border-zinc-200 pb-2 pt-12 sm:pt-16 dark:border-zinc-800">
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-400">
+            Independent software consulting · Johannesburg
+          </p>
+          <h1 id="intro-heading" className="max-w-[16ch] text-4xl leading-[1.05] font-semibold tracking-tight text-zinc-950 sm:text-6xl dark:text-white">
+            I build tools that cut out repetitive admin.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
+            If your team keeps sorting inboxes, chasing missing details or copying information between tools, I can help. We’ll start with one workflow and measure the time it saves.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a href={CONSULTING_EMAIL} className="inline-flex min-h-11 items-center rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
+              Tell me what’s slowing your team down
+            </a>
+            <a href="#proof" className="inline-flex min-h-11 items-center text-sm font-medium text-zinc-700 underline underline-offset-4 dark:text-zinc-200">
+              See how I work
+            </a>
           </div>
+        </section>
+
+        <AnimatedSection aria-labelledby="services-heading">
+          <h2 id="services-heading" className="mb-5 text-2xl font-semibold text-zinc-900 dark:text-zinc-100">What I can help with</h2>
+          <ul className="grid gap-3 sm:grid-cols-3">
+            {EXAMPLES.map(([title, description]) => (
+              <li key={title} className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
+                <h3 className="font-medium text-zinc-900 dark:text-zinc-100">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{description}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 max-w-xl text-zinc-600 dark:text-zinc-400">
+            If there’s a fit, we agree on one task, a fixed fee and how we’ll measure the result before I build anything.
+          </p>
+        </AnimatedSection>
+
+        <AnimatedSection id="proof" aria-labelledby="proof-heading" className="scroll-mt-8 rounded-xl bg-zinc-100 p-6 sm:p-8 dark:bg-zinc-900">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">Selected engineering work</p>
+          <h2 id="proof-heading" className="text-2xl font-semibold text-zinc-950 dark:text-zinc-100">Making a slow recruitment system faster</h2>
+          <p className="mt-3 max-w-xl leading-relaxed text-zinc-600 dark:text-zinc-300">
+            I traced slow screens to how the application fetched data, changed the queries, and stress-tested the result. Here’s what I changed and why.
+          </p>
+          <Link href="/blog/p/optimizing-application-performance-from-db-to-orm" className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-zinc-900 underline underline-offset-4 dark:text-zinc-100">
+            Read the engineering write-up
+          </Link>
         </AnimatedSection>
 
         <AnimatedSection aria-labelledby="work-heading">
@@ -220,7 +253,7 @@ export default function Personal() {
             Connect
           </h2>
           <p className="mb-5 text-zinc-600 dark:text-zinc-300">
-            Feel free to contact me at{' '}
+            Tell me which task keeps eating your team’s time. You can reach me at{' '}
             <a
               className="underline dark:text-zinc-300"
               href={`mailto:${EMAIL}`}
