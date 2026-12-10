@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils'
 import {
   AnimatePresence,
   motion,
+  MotionStyle,
   TargetAndTransition,
   Transition,
   Variant,
@@ -33,7 +34,7 @@ export type TextEffectProps = {
   segmentWrapperClassName?: string
   containerTransition?: Transition
   segmentTransition?: Transition
-  style?: React.CSSProperties
+  style?: MotionStyle
 }
 
 const defaultStaggerTimes: Record<PerType, number> = {
